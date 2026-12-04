@@ -1,6 +1,4 @@
-/* ==========================================================================
-   js/post.js - Bảng tin, đăng bài & tương tác (thả tim, bình luận, đăng lại, chia sẻ)
-   ========================================================================== */
+/* Bảng tin, đăng bài & tương tác (thả tim, bình luận, đăng lại, chia sẻ) */
 const trangThaiBangTin = {
   cheDo: "tat_ca",        // tat_ca | huu_ich | da_luu | trang_ca_nhan
   tabCaNhan: "bai_viet",  // bai_viet | dang_lai
@@ -24,7 +22,7 @@ const BIEU_TUONG = {
 
 const diemHuuIch = bai => (bai.luotThich || 0) + (bai.luotDangLai || 0);
 
-/* ---------- Lọc & hiển thị bảng tin ---------- */
+/* Lọc & hiển thị bảng tin */
 function locBaiViet() {
   const { cheDo, tabCaNhan, nguoiDungHoSo, tuKhoa } = trangThaiBangTin;
   const tu = tuKhoa.trim().toLowerCase();
@@ -122,8 +120,7 @@ function hienThiBangTin() {
     : `<div class="the-noi-dung chu-giua chu-mo">${laTabDangLai ? "Chưa đăng lại bài viết nào." : "Không có bài thảo luận nào phù hợp."}</div>`;
 }
 
-/* ---------- Tương tác với bài viết ---------- */
-// Tìm bài, chỉnh sửa, lưu lại rồi vẽ lại bảng tin (bắt buộc đăng nhập)
+/* Tương tác với bài viết */
 function suaBai(ma, hamSua) {
   if (!yeuCauDangNhap()) return;
   const ds = KhoDuLieu.baiViet.lay();
@@ -197,7 +194,7 @@ function locBangTinTheoCheDo(cheDo) {
   hienThiBangTin();
 }
 
-/* ---------- Menu ba chấm của bài viết ---------- */
+/*  Menu ba chấm của bài viết */
 function dongMenuBaiViet() {
   document.querySelectorAll(".menu-tuy-chon-bai-viet").forEach(menu => menu.classList.add("an"));
 }
@@ -209,7 +206,7 @@ function batTatMenuBaiViet(ma) {
   menu.classList.toggle("an", !seMo);
 }
 
-/* ---------- Hộp thoại đăng bài mới ---------- */
+/* Đăng bài mới */
 const baiMoi = { phamVi: "Công khai", anh: "", tenTep: "" };
 
 function moHopThoaiDangBai() {
@@ -238,7 +235,7 @@ function veXemTruocTep() {
   document.getElementById("tenTepXemTruoc").textContent = tenTep;
 }
 
-// Mỗi bài chỉ đính kèm một ảnh hoặc một tài liệu
+/* Mỗi bài chỉ đính kèm một ảnh hoặc một tài liệu */
 function xuLyTaiTepDinhKem(event, loai) {
   const tep = event.target.files[0];
   event.target.value = "";
@@ -279,13 +276,11 @@ function xuLyGuiBaiVietMoi(event) {
   hienThiBangTin();
 }
 
-/* ---------- Sự kiện & khởi tạo ---------- */
 document.addEventListener("click", e => {
   if (!e.target.closest(".nut-ba-cham")) dongMenuBaiViet();
   if (!e.target.closest("#nutChonDoiTuong")) document.getElementById("menuChonDoiTuong")?.classList.add("an");
 });
 
-// Lưu ý: post.js nạp sau cùng nên các trang (vd my-profile.js) đặt xong trạng thái trước khi vẽ bảng tin
 document.addEventListener("DOMContentLoaded", () => {
   const oTimKiem = document.getElementById("oTimKiemDauTrang");
   if (oTimKiem) {
