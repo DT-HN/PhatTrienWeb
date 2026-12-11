@@ -1,17 +1,48 @@
-const layTaiLieu = ma => KhoDuLieu.taiLieu.lay().find(tl => tl.ma === ma);
-
 function hienThiKhoTaiLieu() {
-  document.getElementById("luoiTaiLieu").innerHTML = KhoDuLieu.taiLieu.lay().filter(coTheXemMuc).map(tl => `
-    <div class="the-noi-dung the-tai-lieu">
-      <span class="huy-hieu huy-hieu-chu-de">${tl.dinhDang} &bull; #${tl.danhMuc}</span>
-      <h3>${thoatHtml(tl.tieuDe)}</h3>
-      <p>Tác giả: <strong>${thoatHtml(tl.tacGia)}</strong> &bull; Phạm vi: ${tl.phamVi}</p>
-      <div class="nhom-hanh-dong">
-        <button type="button" class="nut nut-nho nut-chinh" onclick="alert('Mở tài liệu: ' + layTaiLieu(${tl.ma}).tenTep)">Mở xem (${tl.luotTai})</button>
-        <button type="button" class="nut nut-nho nut-vien" onclick="yeuCauDangNhap() && alert('Đã thích tài liệu!')">&#128077; Thích (${tl.luotThich})</button>
-        <button type="button" class="nut nut-nho nut-vien" onclick="yeuCauDangNhap() && alert('Đã chia sẻ tài liệu!')">&#128257; Chia sẻ</button>
-      </div>
-    </div>`).join("");
+  const khung = document.getElementById("luoiTheTaiLieu");
+  if (!khung) return;
+
+  const danhSach = KhoDuLieu.taiLieu.lay().filter(coTheXemMuc);
+  if (!danhSach.length) {
+    khung.innerHTML = `<div class="the-khung the-trong"><p>Chưa có tài liệu nào khả dụng.</p></div>`;
+    return;
+  }
+
+  khung.innerHTML = danhSach
+    .map(
+      (tl) => `
+      <article class="the-khung the-tai-lieu">
+        <span class="nhan-trang-thai nhan-duyet">${thoatHtml(tl.dinhDang)} • #${thoatHtml(tl.danhMuc)}</span>
+        <h3>${thoatHtml(tl.tieuDe)}</h3>
+        <p>Tác giả: <strong>${thoatHtml(tl.tacGia)}</strong> • ${thoatHtml(tl.phamVi)}</p>
+        <p>⬇️ ${tl.luotTai} lượt tải • ❤️ ${tl.luotThich} lượt thích</p>
+        <div class="nhom-nut-tai-lieu">
+          <button type="button" class="nut nut-chinh nut-nho" onclick="taiXuongTaiLieu(${tl.ma})">Tải tài liệu</button>
+          <button type="button" class="nut nut-phu nut-nho" onclick="thichTaiLieu(${tl.ma})">Thích</button>
+        </div>
+      </article>`
+    )
+    .join("");
+}
+
+function taiXuongTaiLieu(ma) {
+  const ds = KhoDuLieu.taiLieu.lay();
+  const tl = ds.find((item) => item.ma === ma);
+  if (!tl) return;
+  tl.luotTai = (tl.luotTai || 0) + 1;
+  KhoDuLieu.taiLieu.luu(ds);
+  hienThiKhoTaiLieu();
+  alert(`Đang tải xuống tệp: ${tl.tenTep}`);
+}
+
+function thichTaiLieu(ma) {
+  if (!yeuCauDangNhap()) return;
+  const ds = KhoDuLieu.taiLieu.lay();
+  const tl = ds.find((item) => item.ma === ma);
+  if (!tl) return;
+  tl.luotThich = (tl.luotThich || 0) + 1;
+  KhoDuLieu.taiLieu.luu(ds);
+  hienThiKhoTaiLieu();
 }
 
 document.addEventListener("DOMContentLoaded", hienThiKhoTaiLieu);
